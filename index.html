@@ -299,10 +299,7 @@
             <span class="hidden lg:inline">Scroll Cover</span>
           </button>
 
-          <button id="soundToggleBtn" type="button" aria-label="Toggle auspicious temple chime" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full border border-gold-400/50 bg-maroon-900/80 text-gold-200 text-xs font-medium hover:bg-maroon-800 transition">
-            <i id="soundIcon" data-lucide="volume-x" class="w-4 h-4"></i>
-            <span id="soundLabel" class="hidden sm:inline">Chime Off</span>
-          </button>
+          
 
           <button id="shareHeaderBtn" type="button" aria-label="Share wedding invitation" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full border border-gold-400/50 bg-maroon-900/80 text-gold-200 text-xs font-medium hover:bg-maroon-800 transition">
             <i data-lucide="share-2" class="w-4 h-4"></i>
@@ -722,9 +719,7 @@
         document.body.removeChild(ta);
       }
 
-      // ---------- Web Audio Auspicious Chime ----------
-      let audioCtx = null;
-      let chimeInterval = null;
+    
 
       function playBellTone(freq, delay, duration, peakGain) {
         if (!audioCtx) return;
@@ -760,37 +755,8 @@
         });
       }
 
-      function toggleSound() {
-        const icon = document.getElementById('soundIcon');
-        const label = document.getElementById('soundLabel');
-        if (!state.soundEnabled) {
-          try {
-            const Ctx = window.AudioContext || window.webkitAudioContext;
-            if (!audioCtx && Ctx) audioCtx = new Ctx();
-            if (audioCtx && audioCtx.state === 'suspended') audioCtx.resume();
-            state.soundEnabled = true;
-            playAuspiciousPhrase();
-            if (chimeInterval) clearInterval(chimeInterval);
-            chimeInterval = setInterval(playAuspiciousPhrase, 6500);
-            if (icon) icon.setAttribute('data-lucide', 'volume-2');
-            if (label) label.textContent = 'Chime On';
-            if (window.lucide) window.lucide.createIcons();
-            showToast('Auspicious temple chime playing');
-          } catch (e) {
-            showToast('Audio unavailable on this device');
-          }
-        } else {
-          state.soundEnabled = false;
-          if (chimeInterval) {
-            clearInterval(chimeInterval);
-            chimeInterval = null;
-          }
-          if (icon) icon.setAttribute('data-lucide', 'volume-x');
-          if (label) label.textContent = 'Chime Off';
-          if (window.lucide) window.lucide.createIcons();
-          showToast('Chime muted');
-        }
-      }
+     
+       
 
       // ---------- Live Countdown ----------
       let countdownTimer = null;
