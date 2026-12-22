@@ -868,15 +868,6 @@
         scrollStage = 'unrolling';
         overlay.classList.add('is-unrolling');
 
-        // Play celebratory golden chime + marigold petals
-        try {
-          const Ctx = window.AudioContext || window.webkitAudioContext;
-          if (!audioCtx && Ctx) audioCtx = new Ctx();
-          if (audioCtx && audioCtx.state === 'suspended') audioCtx.resume();
-          playAuspiciousPhrase();
-        } catch (e) {
-          // Ignore if audio context is restricted
-        }
 
         if (typeof window.confetti === 'function') {
           window.confetti({
